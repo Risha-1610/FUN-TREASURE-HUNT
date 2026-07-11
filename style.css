@@ -1,0 +1,254 @@
+/* --- DESIGN SYSTEM & THEME --- */
+:root {
+    --jungle-dark: #1b382b;
+    --jungle-leaf: #2d6a4f;
+    --gold: #ffb703;
+    --gold-glow: #fb8500;
+    --parchment: #f4eade;
+    --wood: #8c5333;
+    --text-dark: #2b1d0c;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Georgia', serif;
+}
+
+body {
+    background: linear-gradient(rgba(27, 56, 43, 0.85), rgba(27, 56, 43, 0.95)), 
+                url('https://images.unsplash.com/photo-1518837695005-2083093ee35b?q=80&w=1470&auto=format&fit=crop') no-repeat center center fixed;
+    background-size: cover;
+    color: var(--parchment);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* --- UI CONTAINER --- */
+.game-container {
+    width: 90%;
+    max-width: 900px;
+    background: var(--parchment);
+    color: var(--text-dark);
+    border: 8px solid var(--wood);
+    border-radius: 12px;
+    box-shadow: 0 0 30px rgba(0,0,0,0.7);
+    padding: 25px;
+    position: relative;
+    min-height: 550px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- HEADER & HUD --- */
+.hud {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px dashed var(--wood);
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.pirate-logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--jungle-dark);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.stats-panel {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.stat-box {
+    background: var(--jungle-dark);
+    color: var(--gold);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 14px;
+    box-shadow: inset 0 0 5px rgba(0,0,0,0.5);
+}
+
+/* --- PAGES / SCREENS --- */
+.page {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    flex-grow: 1;
+    justify-content: center;
+}
+
+.page.active {
+    display: flex;
+}
+
+h1 {
+    color: var(--jungle-dark);
+    margin-bottom: 15px;
+    font-size: 32px;
+    text-shadow: 1px 1px 0px rgba(255,255,255,0.5);
+}
+
+p {
+    margin-bottom: 20px;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+/* --- BUTTONS & INPUTS --- */
+.btn {
+    background: linear-gradient(var(--gold), var(--gold-glow));
+    color: var(--text-dark);
+    border: 2px solid var(--wood);
+    padding: 12px 30px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 25px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+    transition: all 0.2s ease;
+    text-transform: uppercase;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+}
+
+.btn-shop {
+    background: #e63946;
+    color: white;
+    border: 2px solid #b7094c;
+}
+
+input[type="text"], select {
+    padding: 10px;
+    font-size: 16px;
+    border: 2px solid var(--wood);
+    border-radius: 8px;
+    margin-bottom: 15px;
+    width: 250px;
+    text-align: center;
+}
+
+/* --- PROGRESS MAP (DYNAMIC TRACKER) --- */
+.jungle-map-tracker {
+    width: 100%;
+    height: 8px;
+    background: #ccc;
+    border-radius: 4px;
+    margin: 20px 0;
+    position: relative;
+}
+
+.map-progress {
+    height: 100%;
+    width: 0%;
+    background: var(--jungle-leaf);
+    border-radius: 4px;
+    transition: width 0.5s ease;
+}
+
+/* --- AVATAR ENGINE --- */
+.avatar-preview {
+    position: relative;
+    width: 120px;
+    height: 150px;
+    background: #e9ecef;
+    border: 3px double var(--wood);
+    border-radius: 10px;
+    margin-bottom: 15px;
+    overflow: hidden;
+}
+
+.avatar-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.layer-body { z-index: 1; background-size: contain; }
+.layer-legs { z-index: 2; margin-top: 80px; height: 50px; width: 60px; border-radius: 4px; }
+.layer-torso { z-index: 3; margin-top: 15px; height: 50px; width: 70px; border-radius: 8px; }
+.layer-hair { z-index: 4; top: 10px; height: 35px; width: 65px; border-radius: 50% 50% 0 0; }
+
+/* --- RIDDLE CONTAINER --- */
+.riddle-box {
+    background: rgba(255,255,255,0.6);
+    padding: 20px;
+    border-radius: 8px;
+    border: 2px solid var(--jungle-leaf);
+    margin-bottom: 20px;
+    font-style: italic;
+    font-size: 18px;
+}
+
+/* --- EVERYTIME SHOP OVERLAY --- */
+.shop-overlay {
+    display: none;
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(27, 56, 43, 0.95);
+    color: var(--parchment);
+    z-index: 100;
+    border-radius: 4px;
+    padding: 20px;
+    flex-direction: column;
+}
+
+.shop-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--gold);
+    padding-bottom: 10px;
+}
+
+.shop-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+    overflow-y: auto;
+    max-height: 350px;
+    padding-right: 5px;
+}
+
+.shop-item {
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid var(--wood);
+    border-radius: 6px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.shop-item.owned { border-color: var(--gold); }
+
+/* --- RESPONSIVE ADJUSTMENTS --- */
+@media (max-width: 600px) {
+    .game-container { padding: 15px; }
+    h1 { font-size: 24px; }
+    .hud { flex-direction: column; gap: 10px; }
+    .shop-grid { grid-template-columns: 1fr 1fr; }
+}
