@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lost City Treasure Hunt</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="game-container">
+    <div class="hud">
+        <div class="pirate-logo">☠️ Lost City Expedition</div>
+        <div class="stats-panel">
+            <div class="stat-box">🪙 Coins: <span id="hud-coins">0</span></div>
+            <div class="stat-box">⭐ XP: <span id="hud-xp">0</span></div>
+            <button class="btn btn-shop" id="hud-shop-btn" onclick="toggleShop()" style="display:none;">⛺ Open Camp Shop</button>
+        </div>
+    </div>
+
+    <div id="page-home" class="page active">
+        <h1>Welcome, Treasure Hunter</h1>
+        <p>Deep inside the uncharted dynamic jungle lies the ancient Lost City of Gold. Answer the cryptic puzzles left by a forgotten pirate crew to navigate your map deeper into the canopy!</p>
+        <button class="btn" onclick="goToPage('setup')">Begin Expedition</button>
+    </div>
+
+    <div id="page-setup" class="page">
+        <h1>Prepare Your Hunter</h1>
+        <input type="text" id="player-name" placeholder="Enter Explorer Name..." autocomplete="off">
+        <select id="player-gender" onchange="updateAvatarVisuals()">
+            <option value="Explorer">Select Gender / Identity</option>
+            <option value="Male">Male Archetype</option>
+            <option value="Female">Female Archetype</option>
+            <option value="Dreadnought">Dreadnought Rogue</option>
+        </select>
+        
+        <div class="avatar-preview">
+            <div id="layer-hair" class="avatar-layer layer-hair"></div>
+            <div id="layer-torso" class="avatar-layer layer-torso"></div>
+            <div id="layer-legs" class="avatar-layer layer-legs"></div>
+            <div id="layer-body" class="avatar-layer layer-body">👤</div>
+        </div>
+
+        <button class="btn" onclick="startGame()">Venture Into Jungle</button>
+    </div>
+
+    <div id="page-game" class="page">
+        <h3 id="jungle-depth-title" style="color: var(--jungle-leaf);">Jungle Canopy - Stage 1</h3>
+        <div class="jungle-map-tracker">
+            <div id="map-progress" class="map-progress"></div>
+        </div>
+        
+        <div id="riddle-box" class="riddle-box">Loading riddle...</div>
+        
+        <input type="text" id="riddle-answer" placeholder="Type your discovery here...">
+        <div style="display:flex; gap: 10px;">
+            <button class="btn" onclick="checkAnswer()">Submit Clue</button>
+        </div>
+        <p id="game-feedback" style="margin-top: 15px; font-weight: bold;"></p>
+    </div>
+
+    <div id="page-win" class="page">
+        <h1>🏆 You Found The Lost City!</h1>
+        <p>The golden gates swing open! Your brilliance has outsmarted the ancient puzzle-masters.</p>
+        <div id="certificate-box" style="border: 4px double var(--gold); padding: 15px; background: white; margin-bottom: 20px; width: 100%;">
+            <h2>EXPEDITION CERTIFICATE</h2>
+            <p style="margin: 10px 0;">This certifies that master cartographer <strong id="cert-name">Player</strong> successfully navigated the deep jungle maze.</p>
+            <p>Final Score: <span id="cert-coins">0</span> Coins | <span id="cert-xp">0</span> XP</p>
+        </div>
+        <button class="btn" onclick="restartGame()">Re-run Expedition</button>
+    </div>
+
+    <div id="shop-overlay" class="shop-overlay">
+        <div class="shop-header">
+            <h2>⛺ Jungle Explorer Camp Shop</h2>
+            <button class="btn btn-shop" onclick="toggleShop()">Return to Path</button>
+        </div>
+        <p style="margin-top:5px; color: var(--gold)">Customize your hair, shirts, and trousers dynamically using earned treasure coins!</p>
+        <div class="shop-grid" id="shop-items-container">
+            </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
